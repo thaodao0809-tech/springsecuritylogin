@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title layout:title-pattern="$CONTENT_TITLE | $LAYOUT_TITLE">UTEShop</title>
+  <link rel="stylesheet" th:href="@{/css/shop.css}">
+</head>
+<body class="theme-2">
+<header th:replace="~{fragments/header :: header}"></header>
+<main layout:fragment="content"></main>
+<footer class="foot" th:fragment="footer">
+  <span>UTEShop · Ví dụ 2</span>
+  <span>Đào Nguyên Phương Thảo · 24110056</span>
+</footer>
+</body>
+</html>

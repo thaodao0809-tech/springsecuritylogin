@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title + ' | UTEShop'}">UTEShop</title>
+  <link rel="stylesheet" th:href="@{/css/shop.css}">
+</head>
+<body>
+<footer class="foot" th:fragment="footer">
+  <span>UTEShop · Ví dụ 3</span><span>Đào Nguyên Phương Thảo · 24110056</span>
+</footer>
+</body>
+</html>

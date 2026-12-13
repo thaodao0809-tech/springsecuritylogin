@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Tạo tài khoản')}"></head>
+<body class="theme-3">
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="page narrow">
+<section class="auth panel">
+  <h1>Tạo tài khoản</h1>
+  <p class="muted">Bạn sẽ nhận mã OTP để xác thực địa chỉ email.</p>
+  <form class="form" method="post" th:action="@{/register}" th:object="${registration}">
+
+<ul class="notice error" role="alert" th:if="${#fields.hasAnyErrors()}">
+  <li th:each="error : ${#fields.allErrors()}" th:text="${error}"></li>
+</ul>
+
+    <label for="fullname">Họ và tên</label><input id="fullname" th:field="*{fullName}" maxlength="120" required autocomplete="name">
+    <label for="username">Tên đăng nhập</label><input id="username" th:field="*{username}" minlength="3" maxlength="50" required autocomplete="username">
+    <label for="email">Email</label><input id="email" type="email" th:field="*{email}" maxlength="150" required autocomplete="email">
+    <label for="password">Mật khẩu</label><input id="password" name="password" type="password" minlength="8" maxlength="72" required autocomplete="new-password">
+    <button class="button primary" type="submit">Đăng ký và gửi OTP</button>
+  </form>
+  <div class="login-links"><a th:href="@{/login}">Quay lại đăng nhập</a></div>
+</section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

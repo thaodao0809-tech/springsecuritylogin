@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Xác thực OTP')}"></head>
+<body class="theme-3">
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="page narrow">
+<section class="auth panel">
+  <h1 th:text="${resetFlow ? 'Xác thực đặt lại mật khẩu' : 'Xác thực đăng ký'}"></h1>
+  <p class="muted">Nhập đủ 6 chữ số, kể cả số 0 ở đầu. Giữ nguyên tab này khi lấy mã.</p>
+
+<div class="notice success" role="status" th:if="${notice}" th:text="${notice}"></div>
+<div class="notice error" role="alert" th:if="${problem}" th:text="${problem}"></div>
+
+  <form class="form" method="post" th:action="${resetFlow} ? @{/verify-reset-otp} : @{/verify-otp}">
+    <label for="code">Mã OTP</label>
+    <input id="code" name="code" required minlength="6" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" autocomplete="one-time-code" autofocus>
+    <button class="button primary" type="submit">Xác thực</button>
+  </form>
+  <form class="login-links" method="post" th:action="${resetFlow} ? @{/resend-reset-otp} : @{/resend-register-otp}">
+    <button class="button" type="submit">Gửi lại mã</button>
+    <a th:href="@{/login}">Về đăng nhập</a>
+  </form>
+</section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

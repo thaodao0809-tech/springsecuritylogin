@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"><body>
+<header th:fragment="header" class="topbar">
+  <div class="topbar-inner">
+    <a th:href="@{/}" class="brand"><span class="mark" aria-hidden="true">U</span><span>UTEShop <small>VD2</small></span></a>
+    <nav aria-label="Điều hướng chính">
+        <a th:href="@{/}">Trang chủ</a>
+        <a th:if="${viewer != null and viewer.admin}" th:href="@{/admin}">Quản trị</a></nav>
+    <div th:if="${viewer == null}" class="account">
+      <a class="button" th:href="@{/login}">Đăng nhập</a>
+    </div>
+    <div th:if="${viewer != null}" th:with="current=${viewer.profile}" class="account">
+      <a class="identity" th:href="@{/profile}">
+        <img width="34" height="34" alt="" th:src="${current.images != null} ? @{${current.images}} : @{/images/avatar.png}">
+        <span><strong th:text="${current.fullName}"></strong>
+          <small th:text="${current.username + ' · ' + current.roleName}"></small>
+          <small th:text="${current.email}"></small>
+        </span>
+      </a>
+      <form method="post" th:action="@{/logout}"><button class="button" type="submit">Đăng xuất</button></form>
+    </div>
+  </div>
+</header>
+</body></html>

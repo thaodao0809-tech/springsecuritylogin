@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Quản trị')}"></head>
+<body class="theme-1">
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="page narrow">
+<section class="panel data">
+  <h1>Quản trị</h1>
+  <p>Phiên hiện tại có quyền <strong>ROLE_ADMIN</strong>.</p>
+  <a class="button" th:href="@{/}">Về trang chủ</a>
+</section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

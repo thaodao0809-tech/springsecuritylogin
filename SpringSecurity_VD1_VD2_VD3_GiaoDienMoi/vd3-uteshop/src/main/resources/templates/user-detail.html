@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Chi tiết người dùng')}"></head>
+<body class="theme-3">
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="page narrow">
+<div class="page-head"><div><h1 th:text="${row.account.fullName}"></h1><p>Thông tin người dùng</p></div></div>
+<section class="panel data">
+  <dl>
+    <dt>Tên đăng nhập</dt><dd th:text="${row.account.username}"></dd>
+    <dt>Email</dt><dd th:text="${row.account.email}"></dd>
+    <dt>Vai trò</dt><dd th:text="${row.account.roleName}"></dd>
+    <dt>Số sản phẩm</dt><dd id="user-total-products" th:text="${row.productCount}"></dd>
+  </dl>
+  <div class="buttons">
+    <a class="button primary" th:href="@{/users/edit/{id}(id=${row.account.id})}">Sửa người dùng</a>
+    <a class="button" th:href="@{/products(owner=${row.account.id})}">Xem sản phẩm</a>
+    <a class="button" th:href="@{/users}">Quay lại</a>
+  </div>
+  <details><summary>Xóa người dùng</summary>
+    <form method="post" th:action="@{/users/delete/{id}(id=${row.account.id})}">
+      <p>Xác nhận xóa người dùng này khỏi hệ thống.</p><button class="button danger" type="submit">Xác nhận xóa</button>
+    </form>
+  </details>
+</section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Người dùng')}"></head>
+<body class="theme-3">
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="page">
+<div class="page-head"><div><h1>Người dùng</h1><p>Tìm theo họ tên, tên đăng nhập hoặc email.</p></div>
+  <a class="button primary" th:href="@{/users/create}">Thêm người dùng</a>
+</div>
+
+<div class="notice success" role="status" th:if="${notice}" th:text="${notice}"></div>
+<div class="notice error" role="alert" th:if="${problem}" th:text="${problem}"></div>
+
+<section class="panel">
+  <form class="toolbar" method="get" th:action="@{/users}">
+    <label>Từ khóa <input name="keyword" type="search" placeholder="Nhập từ khóa" th:value="${keyword}" maxlength="120"></label>
+
+    <label>Số dòng <select name="size">
+      <option th:value="${1}" th:selected="${results.size == 1}">1</option>
+      <option th:value="${5}" th:selected="${results.size == 5}">5</option>
+      <option th:value="${10}" th:selected="${results.size == 10}">10</option>
+      <option th:value="${20}" th:selected="${results.size == 20}">20</option>
+    </select></label>
+    <button class="button" type="submit">Tìm kiếm</button>
+    <a class="button" th:href="@{/users}">Xóa bộ lọc</a>
+  </form>
+  <div class="scroll" th:if="${results.hasContent()}">
+    <table><thead><tr><th scope="col">Người dùng</th><th scope="col">Vai trò</th><th scope="col">Trạng thái</th><th scope="col">Sản phẩm</th><th scope="col">Thao tác</th></tr></thead><tbody>
+    <tr th:each="row : ${results.content}">
+      <td><a th:href="@{/users/{id}(id=${row.account.id})}" th:text="${row.account.fullName}"></a>
+        <small class="muted cell-sub" th:text="${row.account.email}"></small></td>
+      <td><span class="tag" th:text="${row.account.roleName}"></span></td>
+      <td th:text="${row.account.enabled ? 'Hoạt động' : 'Chưa kích hoạt / đã khóa'}"></td>
+      <td><a th:href="@{/products(owner=${row.account.id})}" th:text="${row.productCount}"></a></td>
+      <td><a class="button small" th:href="@{/users/edit/{id}(id=${row.account.id})}">Sửa</a></td>
+    </tr>
+    </tbody></table>
+  </div>
+  <p class="empty" th:unless="${results.hasContent()}">Không tìm thấy người dùng.</p>
+  <div class="pagination">
+    <span th:text="${results.totalElements + ' kết quả'}"></span>
+    <div class="buttons">
+      <a class="button small" th:if="${results.hasPrevious()}"
+         th:href="@{/users(keyword=${keyword},page=${results.number - 1},size=${results.size})}">Trước</a>
+      <span th:text="${(results.number + 1) + ' / ' + T(java.lang.Math).max(1, results.totalPages)}"></span>
+      <a class="button small" th:if="${results.hasNext()}"
+         th:href="@{/users(keyword=${keyword},page=${results.number + 1},size=${results.size})}">Sau</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

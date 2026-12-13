@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Thông tin tài khoản')}"></head>
+<body class="theme-3">
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="page narrow">
+<div class="page-head"><div><h1>Thông tin tài khoản</h1><p>Thông tin từ phiên đăng nhập hiện tại.</p></div></div>
+<section class="panel data">
+  <dl>
+    <dt>Họ và tên</dt><dd th:text="${viewer.profile.fullName}"></dd>
+    <dt>Tên đăng nhập</dt><dd th:text="${viewer.profile.username}"></dd>
+    <dt>Email</dt><dd th:text="${viewer.profile.email}"></dd>
+    <dt>Vai trò</dt><dd th:text="${viewer.profile.roleName}"></dd>
+  </dl>
+</section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Chi tiết sản phẩm')}"></head>
+<body class="theme-3">
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="page narrow">
+<div class="page-head"><div><h1 th:text="${product.name}"></h1><p>Chi tiết sản phẩm</p></div></div>
+<section class="panel data">
+  <img th:if="${product.imageUrl}" class="preview" th:src="@{${product.imageUrl}}" th:alt="${product.name}">
+  <dl>
+    <dt>Giá (₫)</dt><dd th:text="${#numbers.formatDecimal(product.price, 1, 'POINT', 2, 'COMMA')}"></dd>
+    <dt>Chủ sở hữu</dt><dd th:text="${product.ownerName}"></dd>
+    <dt>Mô tả</dt><dd th:text="${#strings.isEmpty(product.description) ? 'Chưa có mô tả' : product.description}"></dd>
+  </dl>
+  <div class="buttons"><a class="button primary" th:href="@{/products/edit/{id}(id=${product.id})}">Sửa sản phẩm</a>
+    <a class="button" th:href="@{/products}">Quay lại</a></div>
+  <details><summary>Xóa sản phẩm</summary>
+    <form method="post" th:action="@{/products/delete/{id}(id=${product.id})}">
+      <p>Xác nhận xóa sản phẩm này khỏi hệ thống.</p><button class="button danger" type="submit">Xác nhận xóa</button>
+    </form>
+  </details>
+</section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

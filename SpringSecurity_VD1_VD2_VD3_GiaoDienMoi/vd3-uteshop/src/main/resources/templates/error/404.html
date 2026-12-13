@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Không tìm thấy')}"></head>
+<body class="theme-3">
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="page narrow">
+<section class="panel data"><h1>Không tìm thấy bản ghi</h1><p>Kiểm tra đường dẫn hoặc quay về danh sách.</p>
+<a class="button" th:href="@{/}">Trang chủ</a></section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

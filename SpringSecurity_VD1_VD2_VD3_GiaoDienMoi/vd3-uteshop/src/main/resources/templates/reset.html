@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Đặt lại mật khẩu')}"></head>
+<body class="theme-3">
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="page narrow">
+<section class="auth panel">
+  <h1>Đặt lại mật khẩu</h1>
+  <p class="muted">Mã OTP đã được xác thực. Nhập mật khẩu mới cho tài khoản.</p>
+
+<div class="notice success" role="status" th:if="${notice}" th:text="${notice}"></div>
+<div class="notice error" role="alert" th:if="${problem}" th:text="${problem}"></div>
+
+  <form class="form" method="post" th:action="@{/reset-password}">
+    <label for="password">Mật khẩu mới</label><input id="password" name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+    <label for="confirmation">Nhập lại mật khẩu</label><input id="confirmation" name="confirmation" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+    <button class="button primary" type="submit">Đổi mật khẩu</button>
+  </form>
+</section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

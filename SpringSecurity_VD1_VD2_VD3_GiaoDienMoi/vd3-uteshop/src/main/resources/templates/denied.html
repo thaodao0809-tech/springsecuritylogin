@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Từ chối truy cập')}"></head>
+<body class="theme-3">
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="page narrow">
+<section class="panel data"><h1>Không có quyền truy cập</h1>
+  <p class="muted">Trang này dành cho tài khoản quản trị.</p>
+  <a class="button primary" th:href="@{/}">Về trang chủ</a>
+</section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

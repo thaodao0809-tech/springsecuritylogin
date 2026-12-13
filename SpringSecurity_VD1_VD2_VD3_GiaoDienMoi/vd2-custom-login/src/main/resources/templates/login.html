@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{fragments/layout}">
+<head><title>Đăng nhập</title></head>
+<body>
+<main layout:fragment="content" class="page narrow">
+<section class="auth panel">
+  <h1>Đăng nhập</h1>
+  <p class="muted">Dùng tên đăng nhập hoặc địa chỉ email của tài khoản.</p>
+  <p th:if="${param.error != null}" class="notice error" role="alert">Thông tin đăng nhập không đúng hoặc tài khoản chưa được kích hoạt.</p>
+  <p th:if="${param.logout != null}" class="notice success" role="status">Bạn đã đăng xuất.</p>
+  <p th:if="${param.verified != null}" class="notice success" role="status">Xác thực thành công. Bạn có thể đăng nhập.</p>
+  <p th:if="${param.reset != null}" class="notice success" role="status">Đã đổi mật khẩu. Hãy đăng nhập lại.</p>
+  <p th:if="${param.session != null}" class="notice error" role="alert">Tài khoản vừa thay đổi. Hãy đăng nhập lại.</p>
+  <form class="form" method="post" th:action="@{/login}">
+    <label for="identifier">Tên đăng nhập hoặc email</label>
+    <input id="identifier" name="username" type="text" required maxlength="150" autocomplete="username" autofocus>
+    <label for="password">Mật khẩu</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button class="button primary" type="submit">Đăng nhập</button>
+  </form>
+
+</section>
+</main>
+</body>
+</html>

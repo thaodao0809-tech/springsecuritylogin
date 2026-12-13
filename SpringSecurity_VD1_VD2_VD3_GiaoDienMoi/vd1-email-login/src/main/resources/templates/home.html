@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Trang chủ')}"></head>
+<body class="theme-1">
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="page">
+<section class="hero">
+  <h1 th:text="${viewer != null ? 'Xin chào, ' + viewer.profile.fullName : 'Trang chủ UTEShop'}"></h1>
+  <p th:if="${viewer != null}">Bạn đã đăng nhập. Thông tin tài khoản được hiển thị trên thanh điều hướng.</p>
+  <p th:if="${viewer == null}">Đăng nhập để xem thông tin tài khoản và vai trò của bạn.</p>
+  <a class="button" th:if="${viewer != null}" th:href="@{/profile}">Xem tài khoản</a>
+  <a class="button" th:if="${viewer == null}" th:href="@{/login}">Đăng nhập</a>
+</section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

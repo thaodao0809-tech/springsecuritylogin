@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Sản phẩm')}"></head>
+<body class="theme-3">
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="page">
+<div class="page-head"><div><h1>Sản phẩm</h1><p>Tìm theo tên sản phẩm.</p></div>
+  <a class="button primary" th:href="@{/products/create}">Thêm sản phẩm</a>
+</div>
+
+<div class="notice success" role="status" th:if="${notice}" th:text="${notice}"></div>
+<div class="notice error" role="alert" th:if="${problem}" th:text="${problem}"></div>
+
+<section class="panel">
+  <form class="toolbar" method="get" th:action="@{/products}">
+    <label>Từ khóa <input name="keyword" type="search" placeholder="Nhập từ khóa" th:value="${keyword}" maxlength="120"></label>
+    <label th:if="${viewer.admin}">Chủ sở hữu
+      <select name="owner"><option value="">Tất cả</option>
+        <option th:each="person : ${owners}" th:value="${person.id}" th:selected="${person.id == owner}"
+                th:text="${person.name + ' (' + person.username + ')'}"></option>
+      </select>
+    </label>
+    <label>Số dòng <select name="size">
+      <option th:value="${1}" th:selected="${results.size == 1}">1</option>
+      <option th:value="${5}" th:selected="${results.size == 5}">5</option>
+      <option th:value="${10}" th:selected="${results.size == 10}">10</option>
+      <option th:value="${20}" th:selected="${results.size == 20}">20</option>
+    </select></label>
+    <button class="button" type="submit">Tìm kiếm</button>
+    <a class="button" th:href="@{/products}">Xóa bộ lọc</a>
+  </form>
+  <div class="scroll" th:if="${results.hasContent()}">
+    <table><thead><tr><th scope="col">Sản phẩm</th><th scope="col">Giá (₫)</th><th scope="col">Chủ sở hữu</th><th scope="col">Thao tác</th></tr></thead><tbody>
+    <tr th:each="product : ${results.content}">
+      <td class="main-cell"><img th:if="${product.imageUrl}" th:src="@{${product.imageUrl}}" alt="" width="34" height="34">
+        <a th:href="@{/products/{id}(id=${product.id})}" th:text="${product.name}"></a></td>
+      <td th:text="${#numbers.formatDecimal(product.price, 1, 'POINT', 2, 'COMMA')}"></td>
+      <td th:text="${product.ownerName}"></td>
+      <td><a class="button small" th:href="@{/products/edit/{id}(id=${product.id})}">Sửa</a></td>
+    </tr>
+    </tbody></table>
+  </div>
+  <p class="empty" th:unless="${results.hasContent()}">Không tìm thấy sản phẩm.</p>
+  <div class="pagination">
+    <span th:text="${results.totalElements + ' kết quả'}"></span>
+    <div class="buttons">
+      <a class="button small" th:if="${results.hasPrevious()}"
+         th:href="@{/products(keyword=${keyword},page=${results.number - 1},size=${results.size},owner=${owner})}">Trước</a>
+      <span th:text="${(results.number + 1) + ' / ' + T(java.lang.Math).max(1, results.totalPages)}"></span>
+      <a class="button small" th:if="${results.hasNext()}"
+         th:href="@{/products(keyword=${keyword},page=${results.number + 1},size=${results.size},owner=${owner})}">Sau</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

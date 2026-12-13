@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Đăng nhập')}"></head>
+<body class="theme-1">
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="page narrow">
+<section class="auth panel">
+  <h1>Đăng nhập</h1>
+  <p class="muted">Dùng địa chỉ email của tài khoản.</p>
+  <p th:if="${param.error != null}" class="notice error" role="alert">Thông tin đăng nhập không đúng hoặc tài khoản chưa được kích hoạt.</p>
+  <p th:if="${param.logout != null}" class="notice success" role="status">Bạn đã đăng xuất.</p>
+  <p th:if="${param.verified != null}" class="notice success" role="status">Xác thực thành công. Bạn có thể đăng nhập.</p>
+  <p th:if="${param.reset != null}" class="notice success" role="status">Đã đổi mật khẩu. Hãy đăng nhập lại.</p>
+  <p th:if="${param.session != null}" class="notice error" role="alert">Tài khoản vừa thay đổi. Hãy đăng nhập lại.</p>
+  <form class="form" method="post" th:action="@{/login}">
+    <label for="identifier">Email</label>
+    <input id="identifier" name="email" type="email" required maxlength="150" autocomplete="username" autofocus>
+    <label for="password">Mật khẩu</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button class="button primary" type="submit">Đăng nhập</button>
+  </form>
+
+</section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

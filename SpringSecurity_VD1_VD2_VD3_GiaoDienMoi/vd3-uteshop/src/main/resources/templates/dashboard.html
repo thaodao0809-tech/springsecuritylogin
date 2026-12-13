@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Thống kê')}"></head>
+<body class="theme-3">
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="page">
+<div class="page-head"><div><h1>Thống kê</h1><p>Số người dùng và sản phẩm đã lưu trong hệ thống.</p></div></div>
+
+<div class="metrics">
+  <div class="metric" th:if="${summary.userCount != null}"><span>Tổng người dùng</span><strong id="total-users" th:text="${summary.userCount}"></strong></div>
+  <div class="metric" th:if="${summary.userCount != null}"><span>Tổng sản phẩm</span><strong id="total-products" th:text="${summary.productCount}"></strong></div>
+  <div class="metric"><span>Sản phẩm của bạn</span><strong id="owned-products" th:text="${summary.ownedProductCount}"></strong></div>
+</div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

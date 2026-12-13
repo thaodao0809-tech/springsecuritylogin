@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Trang chủ')}"></head>
+<body class="theme-3">
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="page">
+<section class="hero">
+  <h1 th:text="${viewer == null ? 'Quản lý sản phẩm' : 'Xin chào, ' + viewer.profile.fullName}"></h1>
+  <p th:text="${viewer == null ? 'Tạo tài khoản và xác thực bằng email để bắt đầu.' : 'Theo dõi và cập nhật các sản phẩm trong tài khoản của bạn.'}"></p>
+  <div class="buttons">
+    <a class="button" th:if="${viewer == null}" th:href="@{/register}">Tạo tài khoản</a>
+    <a class="button" th:if="${viewer != null}" th:href="@{/products}">Quản lý sản phẩm</a>
+  </div>
+</section>
+<section th:if="${summary != null}" class="summary" aria-label="Thống kê tài khoản">
+
+<div class="metrics">
+  <div class="metric" th:if="${summary.userCount != null}"><span>Tổng người dùng</span><strong id="total-users" th:text="${summary.userCount}"></strong></div>
+  <div class="metric" th:if="${summary.userCount != null}"><span>Tổng sản phẩm</span><strong id="total-products" th:text="${summary.productCount}"></strong></div>
+  <div class="metric"><span>Sản phẩm của bạn</span><strong id="owned-products" th:text="${summary.ownedProductCount}"></strong></div>
+</div>
+</section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Biểu mẫu sản phẩm')}"></head>
+<body class="theme-3">
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="page narrow">
+<div class="page-head"><h1 th:text="${current != null ? 'Sửa sản phẩm' : 'Thêm sản phẩm'}"></h1></div>
+<section class="panel data">
+<form class="form" method="post" enctype="multipart/form-data"
+      th:action="${current != null} ? @{/products/edit/{id}(id=${current.id})} : @{/products/create}" th:object="${productForm}">
+
+<ul class="notice error" role="alert" th:if="${#fields.hasAnyErrors()}">
+  <li th:each="error : ${#fields.allErrors()}" th:text="${error}"></li>
+</ul>
+
+  <label for="name">Tên sản phẩm</label><input id="name" th:field="*{name}" maxlength="120" required>
+  <label for="description">Mô tả</label><textarea id="description" th:field="*{description}" rows="4" maxlength="1000"></textarea>
+  <label for="price">Giá (₫)</label><input id="price" type="number" th:field="*{price}" min="0" max="999999999999.99" step="0.01" required>
+  <th:block th:if="${viewer.admin}">
+    <label for="ownerId">Chủ sở hữu</label><select id="ownerId" th:field="*{ownerId}">
+      <option th:each="person : ${owners}" th:value="${person.id}" th:text="${person.name + ' (' + person.username + ')'}"></option>
+    </select>
+  </th:block>
+  <img th:if="${current != null and current.imageUrl != null}" class="preview" th:src="@{${current.imageUrl}}" alt="Ảnh sản phẩm hiện tại">
+  <label class="check" th:if="${current != null and current.imageUrl != null}"><input type="checkbox" th:field="*{removeImage}"> Xóa ảnh hiện tại</label>
+  <label for="image">Ảnh PNG/JPG, tối đa 5 MB</label><input id="image" name="image" type="file" accept="image/png,image/jpeg">
+  <div class="buttons"><button class="button primary" type="submit">Lưu</button><a class="button" th:href="@{/products}">Hủy</a></div>
+</form>
+</section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
